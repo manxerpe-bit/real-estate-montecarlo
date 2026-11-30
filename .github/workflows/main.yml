@@ -1,5 +1,43 @@
 name: Run Monte Carlo Simulation
-on: [workflow_dispatch]
+on:
+  workflow_dispatch:
+    inputs:
+      commercial_sqm:
+        description: 'Superficie commerciale (mq)'
+        required: true
+        default: '101.0'
+      price_sqm_min:
+        description: 'Prezzo al mq minimo (EUR)'
+        required: true
+        default: '1650.0'
+      price_sqm_mode:
+        description: 'Prezzo al mq piu probabile (EUR)'
+        required: true
+        default: '1850.0'
+      price_sqm_max:
+        description: 'Prezzo al mq massimo (EUR)'
+        required: true
+        default: '2100.0'
+      reno_cost_min:
+        description: 'Ristrutturazione minima (EUR)'
+        required: true
+        default: '5000.0'
+      reno_cost_mode:
+        description: 'Ristrutturazione piu probabile (EUR)'
+        required: true
+        default: '10000.0'
+      reno_cost_max:
+        description: 'Ristrutturazione massima (EUR)'
+        required: true
+        default: '18000.0'
+      discount_min:
+        description: 'Sconto minimo (es. 0.02 = 2%)'
+        required: true
+        default: '0.02'
+      discount_max:
+        description: 'Sconto massimo (es. 0.08 = 8%)'
+        required: true
+        default: '0.08'
 jobs:
   run:
     runs-on: ubuntu-latest
@@ -9,4 +47,14 @@ jobs:
         with:
           python-version: '3.11'
       - run: pip install -r requirements.txt
-      - run: python montecarlo_valuation.py
+      - run: >
+          python montecarlo_valuation.py
+          "${{ inputs.commercial_sqm }}"
+          "${{ inputs.price_sqm_min }}"
+          "${{ inputs.price_sqm_mode }}"
+          "${{ inputs.price_sqm_max }}"
+          "${{ inputs.reno_cost_min }}"
+          "${{ inputs.reno_cost_mode }}"
+          "${{ inputs.reno_cost_max }}"
+          "${{ inputs.discount_min }}"
+          "${{ inputs.discount_max }}"
